@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: vote-shine-frontend
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run preview
+    rootDir: ./
+    envVars:
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: vote-shine-backend
+    runtime: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    rootDir: ./
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - fromSecret: MONGODB_URI
